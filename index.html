@@ -337,14 +337,17 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   section{padding:84px 0}
   .stat .num{font-size:36px;min-width:96px}
 }
-/* Short windows and mobile: keep the cue below the CTA, inside the hero. */
+/* Short windows and mobile: reserve real layout space for the scroll cue. */
 @media(max-height:800px),(max-width:600px){
-  .scroll-hint{bottom:20px;gap:6px;font-size:10px;letter-spacing:.24em}
-  .scroll-hint::after{height:24px}
+  .hero{flex-direction:column;justify-content:center}
+  .hero-inner{margin:auto;padding-bottom:24px;max-width:100%}
+  .scroll-hint{position:static;left:auto;bottom:auto;transform:none;gap:6px;
+    font-size:10px;letter-spacing:.24em;margin:0 auto 20px;flex:none}
+  .scroll-hint::after{height:24px;animation:none}
 }
 @media(max-width:600px){
-  .hero{min-height:100svh}
-  .scroll-hint{bottom:max(20px,env(safe-area-inset-bottom))}
+  .hero-inner{width:100%}
+  .scroll-hint{margin-bottom:max(20px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
