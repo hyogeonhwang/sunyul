@@ -155,11 +155,11 @@ header.scrolled{background:rgba(246,244,239,.94);box-shadow:0 1px 0 var(--line);
 }
 .btn-ghost:hover{color:var(--brass);border-color:var(--brass)}
 .scroll-hint{
-  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
   font-size:11px;letter-spacing:.3em;color:var(--ink-soft);z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
 }
-.scroll-hint::after{content:"";width:1px;height:44px;background:var(--brass);animation:drop 2s infinite}
+.scroll-hint::after{content:"";width:1px;height:36px;background:var(--brass);animation:drop 2s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* section base */
@@ -336,6 +336,15 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   .prin-grid{grid-template-columns:1fr;gap:28px}
   section{padding:84px 0}
   .stat .num{font-size:36px;min-width:96px}
+}
+/* Short windows and mobile: keep the cue below the CTA, inside the hero. */
+@media(max-height:800px),(max-width:600px){
+  .scroll-hint{bottom:20px;gap:6px;font-size:10px;letter-spacing:.24em}
+  .scroll-hint::after{height:24px}
+}
+@media(max-width:600px){
+  .hero{min-height:100svh}
+  .scroll-hint{bottom:max(20px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
