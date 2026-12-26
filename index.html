@@ -347,7 +347,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   /* Preserve the original mobile text and section spacing. The scroll cue
      sits directly beneath the actions, with spare viewport height above
      the content rather than an empty strip beneath the cue. */
-  .hero{min-height:100vh;min-height:100svh}
+  .hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
   .hero-inner{width:100%;max-width:1180px;margin:auto auto 0;padding-bottom:0}
   .scroll-hint{margin:12px auto 12px;margin-bottom:max(12px,env(safe-area-inset-bottom));gap:6px;line-height:1.2}
   .scroll-hint::after{height:30px}
