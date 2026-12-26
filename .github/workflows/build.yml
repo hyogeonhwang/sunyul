@@ -1,0 +1,58 @@
+name: Validate, build and deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate & build
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f scripts/build.py ]; then
+            python3 -I scripts/build.py
+          elif [ ! -e academy/index.html ] && [ ! -d content ]; then
+            # Before the academy release, the exact legacy site is deployable.
+            mkdir -p _site
+            cp index.html CNAME favicon.png og-image.png profile.jpg robots.txt sitemap.xml _site/
+            for file in google*.html naver*.html; do
+              if [ -f "$file" ]; then cp "$file" _site/; fi
+            done
+          else
+            echo "Build script missing for academy release" >&2
+            exit 1
+          fi
+      - name: Upload public output only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
