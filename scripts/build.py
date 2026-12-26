@@ -195,10 +195,10 @@ ARTICLE_TPL = """<!DOCTYPE html>
     <article class="article">
       <div class="acat">{category}</div>
       <h1>{title}</h1>
-      <div class="byline">세무법인 선율 · 작성: {author} · 기준일 {as_of} · 발행일 {published}{updated_txt} · 검수 {source_review}</div>
+      <div class="byline">세무법인 선율 · 작성: {author} · 기준일 {as_of} · 발행일 {published}{updated_txt}</div>
       {body}
       <div class="src">
-        <b>작성</b> {author} · <b>검수</b> {source_review} · <b>발행일</b> {published}{updated_txt2}<br>
+        <b>작성</b> {author} · <b>발행일</b> {published}{updated_txt2}<br>
         <b>공식 근거</b><ul>{sources}</ul>
         {related}
       </div>
@@ -293,7 +293,7 @@ INS_HEAD = """<!DOCTYPE html>
   <div class="wrap">
     
     <h1>세무법인 선율 세무 칼럼</h1>
-    <p>학원·교육업과 개인사업자가 자주 마주치는 세무 주제를, 선율이 실제 현장에서 다루는 기준으로 정리합니다. 모든 글은 세법 검수와 대표세무사 승인을 거쳐 발행됩니다.</p>
+    <p>학원·교육업과 개인사업자가 자주 마주치는 세무 주제를, 선율이 실제 현장에서 다루는 기준으로 정리합니다. </p>
   </div>
 </section>
 <section style="padding-top:48px">
