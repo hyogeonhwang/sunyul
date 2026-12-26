@@ -100,6 +100,25 @@ def home_insights(arts):
         cards.append(f'<a class="ins-card" href="insights/{esc(a["slug"])}/"><span class="cat">{esc(a["category"])}</span><h3>{esc(a["title"])}</h3><time datetime="{esc(a["published"])}">{esc(a["published"])}</time></a>')
     return '<section class="home-insights" id="columns"><div class="wrap"><div class="ins-head"><h2 class="serif">최근 세무 칼럼</h2><a href="insights/">전체보기 →</a></div><div class="ins-grid">'+"".join(cards)+'</div></div></section>'
 
+# Published links from the firm's existing public Naver blog; not local article drafts.
+PUBLIC_BLOG_FEATURES = [
+    ("학원비 환불 시 현금영수증 취소·부분취소, 꼭 챙겨야 할 3가지", "2026-12-24", "https://blog.naver.com/sunyul6000/224524278692"),
+    ("교습소 개원 고정비, 한 달에 얼마 나가고 원생 몇 명부터 남을까요?", "2026-12-22", "https://blog.naver.com/sunyul6000/224524252868"),
+    ("학원 두 곳 운영하면 매출이 합산될까? 성실신고확인 대상 판정 기준은?(학원 2호점)", "2026-12-05", "https://blog.naver.com/sunyul6000/224504512614"),
+]
+
+def academy_insights(arts):
+    cards=[]
+    if arts:
+        for a in arts[:3]:
+            cards.append(f'<a class="ins-card" href="../insights/{esc(a["slug"])}/"><div class="cat">{esc(a["category"])}</div><h3>{esc(a["title"])}</h3><time class="meta" datetime="{esc(a["published"])}">{esc(a["published"])}</time></a>')
+        more='<a class="columns-more" href="../insights/">칼럼 전체보기 →</a>'
+    else:
+        for title, date, url in PUBLIC_BLOG_FEATURES:
+            cards.append(f'<a class="ins-card" href="{esc(url)}" target="_blank" rel="noopener"><div class="cat">네이버 블로그</div><h3>{esc(title)}</h3><time class="meta" datetime="{esc(date)}">{esc(date)}</time></a>')
+        more='<a class="columns-more" href="https://blog.naver.com/sunyul6000" target="_blank" rel="noopener">네이버 블로그 전체보기 →</a>'
+    return '<section class="academy-columns" id="academy-columns"><div class="wrap"><div class="columns-head"><h2 class="serif">학원 세무 칼럼</h2>'+more+'</div><div class="ins-list">'+''.join(cards)+'</div></div></section>'
+
 def prepare_public(arts):
     if os.path.exists(ROOT): shutil.rmtree(ROOT)
     os.makedirs(ROOT)
@@ -119,6 +138,8 @@ def prepare_public(arts):
             page=re.sub(r'<a class="b2" data-insights-cta[^>]*>.*?</a>','<a class="b2" href="https://blog.naver.com/sunyul6000" target="_blank" rel="noopener">네이버 블로그 보기</a>',page)
         if name=="index.html":
             page=page.replace("<!--#HOME_INSIGHTS#-->",home_insights(arts))
+        elif name=="academy/index.html":
+            page=page.replace("<!--#ACADEMY_INSIGHTS#-->",academy_insights(arts))
         write(path,page)
 
 ARTICLE_TPL = """<!DOCTYPE html>
