@@ -344,8 +344,11 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
 .scroll-hint{position:static;left:auto;bottom:auto;transform:none;
   margin:0 auto 24px;flex:0 0 auto}
 @media(max-width:860px),(hover:none) and (pointer:coarse){
-  .hero-inner{width:100%;max-width:1180px}
-  .scroll-hint{margin-bottom:max(24px,env(safe-area-inset-bottom))}
+  /* Keep the original typography; group the hero content and scroll cue
+     with a fixed gap instead of letting flex auto margins expand it. */
+  .hero{min-height:100vh;min-height:100svh}
+  .hero-inner{width:100%;max-width:1180px;margin:0 auto;padding-bottom:0}
+  .scroll-hint{margin:24px auto 24px;margin-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 /* Preserve the original desktop hero and scroll-guide appearance. */
 @media(min-width:861px) and (min-height:801px) and (hover:hover) and (pointer:fine){
