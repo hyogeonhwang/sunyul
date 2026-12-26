@@ -334,8 +334,14 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   .why-card{border-right:none;border-bottom:1px solid var(--line)}
   .pr-grid{grid-template-columns:1fr}
   .prin-grid{grid-template-columns:1fr;gap:28px}
-  section{padding:84px 0}
+  /* Match the academy page's responsive section rhythm. */
+  section{padding:72px 0}
+  .sec-head{margin-bottom:30px}
+  section[id]{scroll-margin-top:32px}
   .stat .num{font-size:36px;min-width:96px}
+}
+@media(max-width:760px){
+  section{padding:52px 0}
 }
 /* Mobile-first layout: the original animated scroll guide is in normal flow,
    so it can never overlap the hero buttons even in an embedded browser. */
