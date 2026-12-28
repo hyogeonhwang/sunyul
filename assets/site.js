@@ -1,25 +1,19 @@
-// 세무법인 선율 — 공통 JS (모바일 메뉴 토글 + FAQ 아코디언)
+// 세무법인 선율 — 공통 JS (모바일 메뉴 및 접근성)
 (function(){
-  var menuBtn=document.getElementById('menuBtn');
-  var navLinks=document.getElementById('navLinks');
-  if(menuBtn&&navLinks){
-    menuBtn.addEventListener('click',function(){
-      var open=navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded',open);
-      menuBtn.textContent=open?'✕':'≡';
-    });
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape' && navLinks.classList.contains('open')){
-        navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='≡';menuBtn.focus();
-      }
-    });
-    navLinks.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click',function(){
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded','false');
-        menuBtn.textContent='≡';
-      });
-    });
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  if(!menuBtn||!navLinks)return;
+  function setOpen(open,restoreFocus){
+    navLinks.classList.toggle('open',open);
+    menuBtn.setAttribute('aria-expanded',String(open));
+    menuBtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+    menuBtn.textContent=open?'✕':'≡';
+    if(restoreFocus)menuBtn.focus();
   }
-  // Native details/summary provides accessible FAQ behavior.
+  menuBtn.addEventListener('click',()=>setOpen(!navLinks.classList.contains('open'),false));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&navLinks.classList.contains('open'))setOpen(false,true);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false,false)));
+  document.documentElement.classList.add('menu-ready');
 })();

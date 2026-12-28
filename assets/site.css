@@ -47,7 +47,7 @@ section{padding:88px 0}
 .aca-why p{color:var(--ink-soft);font-size:15.5px;max-width:760px;margin-bottom:16px}
 .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .svc-item{border:1px solid var(--line);background:var(--paper);padding:28px 26px;border-radius:3px}
-.svc-item h4{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--navy)}
+.svc-item h3{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--navy)}
 .svc-item p{font-size:15px;color:var(--ink-soft)}
 .faq-list{max-width:860px}
 .faq-item{border-bottom:1px solid var(--line)}
@@ -69,7 +69,7 @@ section{padding:88px 0}
 .ins-card{border:1px solid var(--line);background:var(--paper-2);border-radius:4px;padding:28px 26px;transition:.2s;display:block;text-decoration:none;color:inherit}
 .ins-card:hover{border-color:var(--brass);transform:translateY(-2px);box-shadow:0 8px 24px rgba(21,26,36,.07)}
 .ins-card .cat{font-size:12px;letter-spacing:.1em;color:var(--brass);font-weight:700;margin-bottom:12px}
-.ins-card h3{font-size:18px;font-weight:700;line-height:1.45;margin-bottom:12px}
+.ins-card h2,.ins-card h3{font-size:18px;font-weight:700;line-height:1.45;margin-bottom:12px}
 .ins-card p{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px}
 .ins-card .meta{font-size:12px;color:#59636f}
 .ins-empty{border:1px dashed var(--line);border-radius:6px;padding:48px 30px;text-align:center;color:var(--ink-soft);background:var(--paper-2)}
@@ -186,3 +186,32 @@ header.navy-head{background:rgba(246,244,239,.97);box-shadow:0 1px 0 var(--line)
 .academy-columns .ins-card h3{font-size:16px;overflow-wrap:anywhere;margin-bottom:14px}
 .academy-columns .ins-card .meta{margin-top:auto}
 @media(max-width:860px){.academy-columns{padding:45px 0}.academy-columns .ins-list{grid-template-columns:1fr;gap:12px}.academy-columns .ins-card{padding:20px}}
+
+/* No-JS fallback: all navigation links remain reachable. */
+@media(max-width:1120px){
+  html:not(.menu-ready) header.navy-head{position:static}
+  html:not(.menu-ready) .navy-head .nav{height:auto;min-height:76px;flex-wrap:wrap;gap:4px}
+  html:not(.menu-ready) .navy-head .menu-btn{display:none}
+  html:not(.menu-ready) .navy-head .nav-links{position:static;display:flex;flex-direction:row;flex-wrap:wrap;
+    width:100%;max-height:none;visibility:visible;overflow:visible;box-shadow:none;gap:2px}
+  html:not(.menu-ready) .navy-head .nav-links li{border:0}
+  html:not(.menu-ready) .navy-head .nav-links li a{padding:8px 12px;min-height:44px}
+}
+
+/* Final review — keep both consultation channels without covering footer copy. */
+@media(min-width:861px){
+  footer .foot-top,footer .foot-bottom{padding-right:clamp(0px,calc(740px - 50vw),140px)}
+  html{scroll-padding-bottom:140px}
+}
+@media(max-width:860px){
+  html{scroll-padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
+  .float-cta{left:0;right:0;bottom:0;flex-direction:row;align-items:center;gap:8px;
+    padding:8px max(14px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+    background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -3px 12px rgba(21,26,36,.06)}
+  .float-btn{flex:1;min-width:0;min-height:44px;justify-content:center;white-space:nowrap;
+    padding:8px 10px;border-radius:999px;font-size:13px;box-shadow:none}
+  .float-btn:hover{transform:none;box-shadow:none}
+}
+
+@media(max-width:860px){footer{padding-bottom:38px}}

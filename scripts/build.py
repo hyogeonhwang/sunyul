@@ -189,6 +189,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">≡</button>
   </div>
 </header>
+<main id="main-content">
 <section style="padding-top:108px">
   <div class="wrap">
     <a class="back-link" href="../../insights/">← 세무 칼럼 목록으로</a>
@@ -206,6 +207,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
     <div style="margin-top:36px"><a class="btn-navy" href="tel:010-4145-1318">이 주제로 상담하기</a></div>
   </div>
 </section>
+</main>
 <!--#FOOTER#-->
 <!--#FLOAT#-->
 <script src="../../assets/site.js"></script>
@@ -289,6 +291,7 @@ INS_HEAD = """<!DOCTYPE html>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">≡</button>
   </div>
 </header>
+<main id="main-content">
 <section class="ins-hero">
   <div class="wrap">
     
@@ -301,6 +304,7 @@ INS_HEAD = """<!DOCTYPE html>
 """
 INS_FOOT = """  </div>
 </section>
+</main>
 <!--#FOOTER#-->
 <!--#FLOAT#-->
 <script src="../assets/site.js"></script>
@@ -318,7 +322,7 @@ def build_insights(arts):
         for a in arts:
             body += (f'      <a class="ins-card" href="{esc(a["slug"])}/">'
                      f'<div class="cat">{esc(a.get("category",""))}</div>'
-                     f'<h3>{esc(a["title"])}</h3>'
+                     f'<h2>{esc(a["title"])}</h2>'
                      f'<p>{esc(a.get("description",""))}</p>'
                      f'<div class="meta">{esc(a.get("published","")) }</div></a>\n')
         body += '    </div>\n'

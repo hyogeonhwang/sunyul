@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>세무법인 선율 | 광진구 세무사 · 학원 전문 · 법인전환</title>
-<meta name="description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 직접 운영하며, 광진구를 기반으로 학원 세무, 법인전환, 기장·결산, 상속·증여까지 함께합니다. 세무 상담 환영.">
+<meta name="description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 교육사업을 직접 운영하며 쌓은 경험을 바탕으로, 광진구를 기반으로 학원 세무, 법인전환, 기장·결산, 상속·증여까지 함께합니다. 세무 상담 환영.">
 <meta name="keywords" content="광진구 세무사, 학원 세무사, 학원전문 세무사, 법인전환, 세무법인 선율, 기장, 상속증여, 세무조사">
 <link rel="canonical" href="https://sunyultax.com/">
 <meta name="robots" content="index, follow">
 <!-- Open Graph (카톡·페이스북 공유 미리보기) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="세무법인 선율 | 광진구 세무사 · 학원 전문 · 법인전환">
-<meta property="og:description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 직접 운영합니다. 학원 세무·법인전환·상속증여 상담 환영.">
+<meta property="og:description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 교육사업도 직접 운영합니다. 학원 세무·법인전환·상속증여 상담 환영.">
 <meta property="og:image" content="https://sunyultax.com/og-image.png">
 <meta property="og:url" content="https://sunyultax.com/">
 <meta property="og:site_name" content="세무법인 선율">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="세무법인 선율 | 광진구 세무사 · 학원 전문 · 법인전환">
-<meta name="twitter:description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 직접 운영합니다.">
+<meta name="twitter:description" content="학원·교육업 전문 세무법인 선율. 19년 경력 대표세무사가 교육사업도 직접 운영합니다.">
 <meta name="twitter:image" content="https://sunyultax.com/og-image.png">
 <!-- 파비콘 -->
 <link rel="icon" type="image/png" href="favicon.png">
@@ -28,12 +28,14 @@
 {
   "@context": "https://schema.org",
   "@type": "AccountingService",
+  "@id": "https://sunyultax.com/#firm",
   "name": "세무법인 선율",
   "description": "학원·교육업 전문 세무법인. 기장·세무 대리, 법인전환, 세무조사 대응, 상속·증여 설계.",
   "url": "https://sunyultax.com/",
   "telephone": "+82-2-2038-6632",
   "email": "hyogeon.hwang@gmail.com",
   "image": "https://sunyultax.com/og-image.png",
+  "sameAs": ["https://blog.naver.com/sunyul6000", "https://www.threads.net/@sunyul_0fficial"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "천호대로 583 KJ빌딩 3층",
@@ -49,6 +51,18 @@
     "opens": "09:00",
     "closes": "18:00"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "@id":"https://sunyultax.com/#representative",
+  "name":"황효건",
+  "jobTitle":"대표세무사",
+  "url":"https://sunyultax.com/#profile",
+  "image":"https://sunyultax.com/profile.jpg",
+  "worksFor":{"@id":"https://sunyultax.com/#firm"}
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,7 +223,7 @@ section{padding:120px 0}
 .pr-icon{color:var(--gold);opacity:.92}
 .pr-icon svg{width:26px;height:26px;display:block}
 .pr-idx{font-family:"Nanum Myeongjo",serif;font-size:17px;color:rgba(255,255,255,.4);font-weight:700}
-.pr-item h4{font-size:17px;font-weight:700;margin-bottom:8px}
+.pr-item h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .pr-item p{font-size:13.5px;color:rgba(255,255,255,.72);font-weight:400}
 
 /* team */
@@ -225,7 +239,7 @@ section{padding:120px 0}
 /* principles */
 .prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .prin{border-top:2px solid var(--gold);padding-top:24px}
-.prin h4{font-size:18px;font-weight:700;margin-bottom:12px}
+.prin h3{font-size:18px;font-weight:700;margin-bottom:12px}
 .prin p{font-size:14.5px;color:var(--ink-soft);font-weight:400}
 
 /* contact */
@@ -306,8 +320,11 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
 .member-card{margin-top:72px;padding-top:56px;border-top:1px solid var(--line);max-width:720px}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
+html.reveal-ready .reveal:not(.in){opacity:0;transform:translateY(28px)}
+@media(prefers-reduced-motion:reduce){
+  html.reveal-ready .reveal:not(.in){opacity:1;transform:none;transition:none}
+}
 
 @media(max-width:860px){
   .nav-cta{display:none}
@@ -385,6 +402,56 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
 .home-insights .ins-card time{margin-top:auto;font-size:12px;color:var(--ink-soft)}
 @media(max-width:760px){.home-insights{padding:40px 0}.home-insights .ins-grid{grid-template-columns:1fr}}
 
+
+/* Existing academy link separated from the paragraph, not a new section. */
+.academy-standalone{display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  padding:6px 0 5px;border-bottom:1px solid var(--brass);text-decoration:none;font-weight:700;line-height:1.5}
+.academy-standalone:hover{color:var(--ink);border-color:var(--ink)}
+
+/* Consistent, keyboard-operable mobile and tablet navigation. */
+.logo{white-space:nowrap}
+.menu-btn{min-width:44px;min-height:44px}
+a:focus-visible,button:focus-visible{outline:3px solid #795e33;outline-offset:3px}
+@media(max-width:1120px){
+  .nav-cta{display:none}
+  .menu-btn{display:block}
+  .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;
+    background:var(--paper-2);border-top:1px solid var(--line);box-shadow:0 12px 24px rgba(21,26,36,.1);
+    max-height:0;overflow:hidden;visibility:hidden;transition:max-height .32s ease}
+  .nav-links.open{max-height:min(80vh,440px);overflow-y:auto;visibility:visible}
+  .nav-links li{border-bottom:1px solid var(--line)}
+  .nav-links li a{display:block;padding:14px 28px;min-height:44px;font-size:15px}
+  .nav-links-cta{display:block}
+  .nav-links-cta a{color:var(--brass);font-weight:700}
+  html:not(.menu-ready) header{position:static;background:var(--paper)}
+  html:not(.menu-ready) .nav{height:auto;min-height:76px;flex-wrap:wrap}
+  html:not(.menu-ready) .menu-btn{display:none}
+  html:not(.menu-ready) .nav-links{position:static;display:flex;flex-direction:row;flex-wrap:wrap;
+    width:100%;max-height:none;visibility:visible;overflow:visible;box-shadow:none;gap:2px}
+  html:not(.menu-ready) .nav-links li{border:0}
+  html:not(.menu-ready) .nav-links li a{padding:8px 12px}
+}
+@media(max-width:360px){.logo{font-size:17px;gap:6px}.logo .logo-mark{width:66px}}
+
+/* Final review — keep both consultation channels without covering footer copy. */
+@media(min-width:861px){
+  footer .foot-top,footer .foot-bottom{padding-right:clamp(0px,calc(740px - 50vw),140px)}
+  html{scroll-padding-bottom:140px}
+}
+@media(max-width:860px){
+  html{scroll-padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
+  .float-cta{left:0;right:0;bottom:0;flex-direction:row;align-items:center;gap:8px;
+    padding:8px max(14px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+    background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -3px 12px rgba(21,26,36,.06)}
+  .float-btn{flex:1;min-width:0;min-height:44px;justify-content:center;white-space:nowrap;
+    padding:8px 10px;border-radius:999px;font-size:13px;box-shadow:none}
+  .float-btn:hover{transform:none;box-shadow:none}
+}
+
+@media(max-width:860px){
+  .hero{min-height:calc(100vh - 64px);min-height:calc(100svh - max(64px,calc(61px + env(safe-area-inset-bottom,0px))))}
+}
 </style>
 </head>
 <body>
@@ -409,9 +476,10 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
       <li class="nav-links-cta"><a href="#contact">상담 신청</a></li>
     </ul>
     <a href="#contact" class="nav-cta">상담 신청</a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">≡</button>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">≡</button>
   </div>
 </header>
+<main id="main-content">
 
 <!-- HERO -->
 <section class="hero" style="padding:0">
@@ -436,7 +504,8 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
         <p class="about-lead serif">단순한 세무 대리인이 아니라, 사업의 성장 단계마다 옆에서 판단을 나누는 파트너를 지향합니다.</p>
         <div class="about-body">
           <p>세무법인 선율은 대형 증권사를 거친 대표세무사의 19년 실무 경험을 토대로, 개인사업자부터 법인까지 각 사업체의 구조를 깊이 이해한 맞춤형 세무 서비스를 제공합니다.</p>
-          <p>기장·신고 대행에 머무르지 않고, 세무조사 대응·법인 결산·투자 계약 검토·상속·증여 설계까지 사업의 전 생애주기를 함께합니다. 특히 대표세무사가 교육사업을 직접 운영해 온 경험을 바탕으로, 학원·교육업의 세무를 깊이 있게 다룹니다. 고객의 현장을 숫자가 아닌 실제 사업의 언어로 읽어냅니다. <a class="academy-inline" href="academy/">학원 전문 세무 보기 →</a></p>
+          <p>기장·신고 대행에 머무르지 않고, 세무조사 대응·법인 결산·투자 계약 검토·상속·증여 설계까지 사업의 전 생애주기를 함께합니다. 특히 대표세무사가 교육사업을 직접 운영해 온 경험을 바탕으로, 학원·교육업의 세무를 깊이 있게 다룹니다. 고객의 현장을 숫자가 아닌 실제 사업의 언어로 읽어냅니다.</p>
+          <a class="academy-inline academy-standalone" href="academy/">학원 전문 세무 보기 <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="stats reveal">
@@ -483,12 +552,12 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
       <h2 class="serif">업무 분야</h2>
     </div>
     <div class="pr-grid reveal">
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 16h8M8 8h3"/></svg></div><div class="pr-idx serif">01</div></div><div><h4>기장·세무 대리</h4><p>학원·교육업을 포함한 개인·법인 기장 대행, 부가가치세·종합소득세·원천세 신고 등 정기 세무 업무 전반</p></div></div>
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8"/><circle cx="8.5" cy="12" r=".7" fill="currentColor"/><circle cx="12" cy="12" r=".7" fill="currentColor"/><circle cx="15.5" cy="12" r=".7" fill="currentColor"/><circle cx="8.5" cy="16" r=".7" fill="currentColor"/><circle cx="12" cy="16" r=".7" fill="currentColor"/><circle cx="15.5" cy="16" r=".7" fill="currentColor"/></svg></div><div class="pr-idx serif">02</div></div><div><h4>법인 결산·조정</h4><p>법인세 세무조정, 결산 검토, 재무제표 분석을 통한 절세 및 재무 리스크 진단</p></div></div>
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="pr-idx serif">03</div></div><div><h4>세무조사 대응</h4><p>조사 사전 진단부터 소명 자료 작성, 과세 전 적부심·불복 청구까지 전 과정 조력</p></div></div>
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="2.3"/><path d="M3 19v-1a3.5 3.5 0 0 1 7 0v1"/><circle cx="17.5" cy="7" r="2.3"/><path d="M14 19v-1a3.5 3.5 0 0 1 7 0v1"/><path d="M10.5 11h3M12.6 9.5L14.2 11l-1.6 1.5"/></svg></div><div class="pr-idx serif">04</div></div><div><h4>상속·증여 설계</h4><p>가업승계, 비상장주식 평가, 재산 이전 시점·방식 설계를 통한 사전 세무 플래닝</p></div></div>
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 17c1.5-3 2.5-3 3.5-1s2 2 3-.5"/></svg></div><div class="pr-idx serif">05</div></div><div><h4>투자·계약 세무 검토</h4><p>투자·지분 계약의 세무상 쟁점 검토, 거래 구조에 따른 과세 리스크 사전 분석</p></div></div>
-      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l7-3v18"/><path d="M11 21V9l7 3v9"/><path d="M4 21h16"/><path d="M7 9v0M7 13v0M7 17v0M14 14v0M14 17v0"/></svg></div><div class="pr-idx serif">06</div></div><div><h4>사업체 설립·컨설팅</h4><p>개인·법인 설립 및 전환, 사업 단계별 세무 구조 설계와 운영 자문</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 16h8M8 8h3"/></svg></div><div class="pr-idx serif">01</div></div><div><h3>기장·세무 대리</h3><p>학원·교육업을 포함한 개인·법인 기장 대행, 부가가치세·종합소득세·원천세 신고 등 정기 세무 업무 전반</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8"/><circle cx="8.5" cy="12" r=".7" fill="currentColor"/><circle cx="12" cy="12" r=".7" fill="currentColor"/><circle cx="15.5" cy="12" r=".7" fill="currentColor"/><circle cx="8.5" cy="16" r=".7" fill="currentColor"/><circle cx="12" cy="16" r=".7" fill="currentColor"/><circle cx="15.5" cy="16" r=".7" fill="currentColor"/></svg></div><div class="pr-idx serif">02</div></div><div><h3>법인 결산·조정</h3><p>법인세 세무조정, 결산 검토, 재무제표 분석을 통한 절세 및 재무 리스크 진단</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="pr-idx serif">03</div></div><div><h3>세무조사 대응</h3><p>조사 사전 진단부터 소명 자료 작성, 과세 전 적부심·불복 청구까지 전 과정 조력</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="2.3"/><path d="M3 19v-1a3.5 3.5 0 0 1 7 0v1"/><circle cx="17.5" cy="7" r="2.3"/><path d="M14 19v-1a3.5 3.5 0 0 1 7 0v1"/><path d="M10.5 11h3M12.6 9.5L14.2 11l-1.6 1.5"/></svg></div><div class="pr-idx serif">04</div></div><div><h3>상속·증여 설계</h3><p>가업승계, 비상장주식 평가, 재산 이전 시점·방식 설계를 통한 사전 세무 플래닝</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 17c1.5-3 2.5-3 3.5-1s2 2 3-.5"/></svg></div><div class="pr-idx serif">05</div></div><div><h3>투자·계약 세무 검토</h3><p>투자·지분 계약의 세무상 쟁점 검토, 거래 구조에 따른 과세 리스크 사전 분석</p></div></div>
+      <div class="pr-item"><div class="pr-head"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l7-3v18"/><path d="M11 21V9l7 3v9"/><path d="M4 21h16"/><path d="M7 9v0M7 13v0M7 17v0M14 14v0M14 17v0"/></svg></div><div class="pr-idx serif">06</div></div><div><h3>사업체 설립·컨설팅</h3><p>개인·법인 설립 및 전환, 사업 단계별 세무 구조 설계와 운영 자문</p></div></div>
     </div>
   </div>
 </section>
@@ -502,7 +571,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
     </div>
     <div class="prof-grid reveal">
       <div class="prof-photo">
-        <img src="profile.jpg" alt="황효건 대표세무사 프로필 사진">
+        <img src="profile.jpg" alt="황효건 대표세무사 프로필 사진" width="900" height="1125" loading="lazy" decoding="async">
       </div>
       <div>
         <div class="prof-role">SUNYUL TAX FIRM</div>
@@ -546,9 +615,9 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
       <h2 class="serif">선율이 지키는 <span class="em">원칙</span></h2>
     </div>
     <div class="prin-grid reveal">
-      <div class="prin"><h4>정직한 판단</h4><p>유리한 해석만 전하지 않습니다. 리스크가 있으면 있는 그대로, 보수적·공격적 견해를 함께 짚어 고객이 스스로 결정할 수 있게 합니다.</p></div>
-      <div class="prin"><h4>대표가 직접 관리</h4><p>대표세무사가 모든 고객의 업무를 직접 파악하고 관리합니다. 담당 실무자와 대표가 함께 챙기기에, 어떤 상황에도 공백 없이 이어집니다.</p></div>
-      <div class="prin"><h4>투명한 소통</h4><p>진행 상황과 근거를 숨김없이 공유하고, 세법 용어가 아닌 고객이 이해할 수 있는 언어로 설명합니다.</p></div>
+      <div class="prin"><h3>정직한 판단</h3><p>유리한 해석만 전하지 않습니다. 리스크가 있으면 있는 그대로, 보수적·공격적 견해를 함께 짚어 고객이 스스로 결정할 수 있게 합니다.</p></div>
+      <div class="prin"><h3>대표가 직접 관리</h3><p>대표세무사가 모든 고객의 업무를 직접 파악하고 관리합니다. 담당 실무자와 대표가 함께 챙기기에, 어떤 상황에도 공백 없이 이어집니다.</p></div>
+      <div class="prin"><h3>투명한 소통</h3><p>진행 상황과 근거를 숨김없이 공유하고, 세법 용어가 아닌 고객이 이해할 수 있는 언어로 설명합니다.</p></div>
     </div>
   </div>
 </section>
@@ -583,18 +652,8 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   </div>
 </section>
 
-<div class="float-cta">
-  <a class="float-btn kakao" href="https://open.kakao.com/o/stCoJKii" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.15.52-.96 3.32-.99 3.54 0 0-.02.17.09.23.11.06.24.01.24.01.32-.04 3.66-2.4 4.24-2.81.57.08 1.16.13 1.76.13 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>
-    카톡 상담
-  </a>
-  <a class="float-btn call" href="tel:010-4145-1318">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-    전화 상담
-  </a>
-</div>
-
 <!--#HOME_INSIGHTS#-->
+</main>
 <footer>
   <div class="wrap">
     <div class="foot-top">
@@ -635,26 +694,51 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
   </div>
 </footer>
 
+<div class="float-cta" role="group" aria-label="빠른 상담">
+  <a class="float-btn kakao" href="https://open.kakao.com/o/stCoJKii" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.15.52-.96 3.32-.99 3.54 0 0-.02.17.09.23.11.06.24.01.24.01.32-.04 3.66-2.4 4.24-2.81.57.08 1.16.13 1.76.13 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>
+    카톡 상담
+  </a>
+  <a class="float-btn call" href="tel:010-4145-1318">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+    전화 상담
+  </a>
+</div>
+
 <script>
-// header scroll state
+// Header, navigation and optional reveal animation are independent.
 const hdr=document.getElementById('hdr');
-addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>40)});
-// reveal on scroll
-const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// mobile menu toggle
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>{
-  const open=navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded',open);
-  menuBtn.textContent=open?'✕':'≡';
-});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  navLinks.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded','false');
-  menuBtn.textContent='≡';
-}));
+function updateHeader(){hdr.classList.toggle('scrolled',scrollY>40)}
+addEventListener('scroll',updateHeader,{passive:true});
+updateHeader();
+(function(){
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  if(!menuBtn||!navLinks)return;
+  function setOpen(open,restoreFocus){
+    navLinks.classList.toggle('open',open);
+    menuBtn.setAttribute('aria-expanded',String(open));
+    menuBtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+    menuBtn.textContent=open?'✕':'≡';
+    if(restoreFocus)menuBtn.focus();
+  }
+  menuBtn.addEventListener('click',()=>setOpen(!navLinks.classList.contains('open'),false));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&navLinks.classList.contains('open'))setOpen(false,true);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false,false)));
+  document.documentElement.classList.add('menu-ready');
+})();
+// Content is visible by default; reveal is enabled only after successful setup.
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  try{
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    }),{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    document.documentElement.classList.add('reveal-ready');
+  }catch(e){document.documentElement.classList.remove('reveal-ready')}
+}
 </script>
 </body>
 </html>
