@@ -146,6 +146,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('menu-ready');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | 세무법인 선율</title>
 <meta name="description" content="{desc}">
@@ -252,6 +253,7 @@ INS_HEAD = """<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('menu-ready');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인사이트 | 세무법인 선율 — 학원·세무 이야기</title>
 <meta name="description" content="학원·교육업과 개인사업자가 자주 마주치는 세무 주제를 세무법인 선율이 실제 현장 기준으로 정리합니다.">
