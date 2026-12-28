@@ -213,7 +213,7 @@ section{padding:120px 0}
 /* practice */
 .practice{background:var(--deep);color:#fff}
 .practice .sec-head h2{color:#fff}
-.practice .eyebrow{color:var(--gold)}
+.practice .eyebrow{color:var(--brass-lite)}
 .pr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
 .pr-item{
   background:var(--deep);padding:34px 32px;display:flex;gap:22px;align-items:flex-start;
@@ -221,9 +221,9 @@ section{padding:120px 0}
 }
 .pr-item:hover{background:#25344a}
 .pr-head{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:40px}
-.pr-icon{color:var(--gold);opacity:.92}
+.pr-icon{color:var(--brass-lite);opacity:.92}
 .pr-icon svg{width:26px;height:26px;display:block}
-.pr-idx{font-family:"Nanum Myeongjo",serif;font-size:17px;color:rgba(255,255,255,.4);font-weight:700}
+.pr-idx{font-family:"Nanum Myeongjo",serif;font-size:17px;color:rgba(255,255,255,.62);font-weight:700}
 .pr-item h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .pr-item p{font-size:13.5px;color:rgba(255,255,255,.72);font-weight:400}
 
@@ -251,7 +251,7 @@ section{padding:120px 0}
 .contact-info{list-style:none}
 .contact-info li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;font-size:15px}
 .contact-info .k{color:var(--brass);font-weight:700;min-width:78px;font-size:13px;letter-spacing:.05em;padding-top:2px}
-.contact-info .v{color:var(--ink)}
+.contact-info .v{color:var(--ink);min-width:0;overflow-wrap:anywhere}
 .contact-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .map-box{
   margin-top:70px;border:1px solid var(--line);overflow:hidden;
@@ -264,7 +264,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
 .foot-logo{font-size:22px;font-weight:800;color:#fff;letter-spacing:.04em;display:inline-flex;align-items:center;gap:12px}
 .foot-logo .logo-mark{height:28px;width:64px;display:block;flex:none}
 .foot-logo .em,.foot-logo span span{color:var(--brass-lite)}
-.foot-addr{line-height:1.9}
+.foot-addr{line-height:1.9;max-width:100%;overflow-wrap:anywhere}
 .foot-social{display:flex;gap:14px;margin-top:20px}
 .foot-social a{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.72);text-decoration:none;font-size:13px;padding:7px 13px;border:1px solid rgba(255,255,255,.18);border-radius:2px;transition:color .2s,border-color .2s}
 .foot-social a:hover{color:#fff;border-color:var(--brass-lite)}
@@ -323,6 +323,8 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:56px 0 40px;fon
 /* reveal */
 .reveal{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
 html.reveal-ready .reveal:not(.in){opacity:0;transform:translateY(28px)}
+/* Direct navigation and keyboard focus should never reveal a blank target. */
+html.reveal-ready section:target .reveal,html.reveal-ready .reveal:focus-within{opacity:1;transform:none;transition:none}
 @media(prefers-reduced-motion:reduce){
   html.reveal-ready .reveal:not(.in){opacity:1;transform:none;transition:none}
 }
@@ -437,6 +439,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #795e33;outline-offset:3p
 /* Final review — keep both consultation channels without covering footer copy. */
 @media(min-width:861px){
   footer .foot-top,footer .foot-bottom{padding-right:clamp(0px,calc(740px - 50vw),140px)}
+  /* Keep interactive map controls clear of the persistent consultation dock. */
+  .contact .map-box{margin-inline:clamp(0px,calc(740px - 50vw),140px)}
   html{scroll-padding-bottom:140px}
 }
 @media(max-width:860px){
