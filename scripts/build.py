@@ -163,7 +163,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20261228b">
 <script type="application/ld+json">
 {ldjson}
 </script>
@@ -191,7 +191,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
   </div>
 </header>
 <main id="main-content">
-<section style="padding-top:108px">
+<section class="ins-article-page">
   <div class="wrap">
     <a class="back-link" href="../../insights/">← 세무 칼럼 목록으로</a>
     <article class="article">
@@ -269,7 +269,7 @@ INS_HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261228b">
 </head>
 <body>
 <header class="navy-head">
